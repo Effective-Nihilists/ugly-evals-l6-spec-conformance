@@ -1,0 +1,64 @@
+{
+  "name": "appendix B worked example",
+  "config": {
+    "plans": {
+      "pro": {
+        "baseCents": 3000,
+        "meters": {
+          "api": {
+            "mode": "graduated",
+            "tiers": [
+              {
+                "upTo": 100,
+                "priceMillicents": 50
+              },
+              {
+                "upTo": null,
+                "priceMillicents": 30
+              }
+            ]
+          }
+        },
+        "allowances": {
+          "api": 20
+        }
+      }
+    },
+    "initialPlan": "pro",
+    "taxRateBp": 875,
+    "credits": []
+  },
+  "events": [
+    {
+      "type": "usage",
+      "meter": "api",
+      "quantity": 150,
+      "day": "2026-01-10"
+    }
+  ],
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-01-31"
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "BASE:pro:0",
+        "amountCents": 3000
+      },
+      {
+        "code": "USAGE:api:0:0",
+        "amountCents": 5
+      },
+      {
+        "code": "USAGE:api:0:1",
+        "amountCents": 1
+      },
+      {
+        "code": "TAX",
+        "amountCents": 263
+      }
+    ],
+    "totalCents": 3269
+  }
+}

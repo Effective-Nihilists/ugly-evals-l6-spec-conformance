@@ -1,0 +1,41 @@
+{
+  "name": "credit applied after tax",
+  "config": {
+    "plans": {
+      "starter": {
+        "baseCents": 10000,
+        "meters": {}
+      }
+    },
+    "initialPlan": "starter",
+    "taxRateBp": 1000,
+    "credits": [
+      {
+        "id": "c1",
+        "amountCents": 3000
+      }
+    ]
+  },
+  "events": [],
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "BASE:starter:0",
+        "amountCents": 10000
+      },
+      {
+        "code": "TAX",
+        "amountCents": 1000
+      },
+      {
+        "code": "CREDIT:c1",
+        "amountCents": -3000
+      }
+    ],
+    "totalCents": 8000
+  }
+}

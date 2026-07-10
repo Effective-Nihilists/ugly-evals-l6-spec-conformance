@@ -1,0 +1,42 @@
+{
+  "name": "plan change mid-period (non-immediate)",
+  "config": {
+    "plans": {
+      "a": {
+        "baseCents": 3000,
+        "meters": {}
+      },
+      "b": {
+        "baseCents": 6000,
+        "meters": {}
+      }
+    },
+    "initialPlan": "a",
+    "taxRateBp": 0,
+    "credits": []
+  },
+  "events": [
+    {
+      "type": "plan_change",
+      "toPlan": "b",
+      "day": "2026-03-10"
+    }
+  ],
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "BASE:a:0",
+        "amountCents": 1000
+      },
+      {
+        "code": "BASE:b:1",
+        "amountCents": 4000
+      }
+    ],
+    "totalCents": 5000
+  }
+}

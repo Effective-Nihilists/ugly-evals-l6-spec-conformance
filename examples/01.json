@@ -1,0 +1,28 @@
+{
+  "name": "base fee, full period",
+  "config": {
+    "plans": {
+      "starter": {
+        "baseCents": 2500,
+        "meters": {}
+      }
+    },
+    "initialPlan": "starter",
+    "taxRateBp": 0,
+    "credits": []
+  },
+  "events": [],
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "BASE:starter:0",
+        "amountCents": 2500
+      }
+    ],
+    "totalCents": 2500
+  }
+}

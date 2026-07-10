@@ -1,0 +1,57 @@
+{
+  "name": "discount on usage",
+  "config": {
+    "plans": {
+      "starter": {
+        "baseCents": 5000,
+        "meters": {
+          "api": {
+            "mode": "graduated",
+            "tiers": [
+              {
+                "upTo": null,
+                "priceMillicents": 1000
+              }
+            ]
+          }
+        },
+        "discount": {
+          "percentBp": 1000,
+          "scope": "usage"
+        }
+      }
+    },
+    "initialPlan": "starter",
+    "taxRateBp": 0,
+    "credits": []
+  },
+  "events": [
+    {
+      "type": "usage",
+      "meter": "api",
+      "quantity": 33,
+      "day": "2026-03-10"
+    }
+  ],
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "BASE:starter:0",
+        "amountCents": 5000
+      },
+      {
+        "code": "USAGE:api:0:0",
+        "amountCents": 33
+      },
+      {
+        "code": "DISCOUNT",
+        "amountCents": -3
+      }
+    ],
+    "totalCents": 5030
+  }
+}

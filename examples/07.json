@@ -1,0 +1,33 @@
+{
+  "name": "cap adjustment",
+  "config": {
+    "plans": {
+      "starter": {
+        "baseCents": 5000,
+        "meters": {},
+        "capCents": 3000
+      }
+    },
+    "initialPlan": "starter",
+    "taxRateBp": 0,
+    "credits": []
+  },
+  "events": [],
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "BASE:starter:0",
+        "amountCents": 5000
+      },
+      {
+        "code": "CAP_ADJUSTMENT",
+        "amountCents": -2000
+      }
+    ],
+    "totalCents": 3000
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "events outside the period are ignored",
+  "config": {
+    "plans": {
+      "starter": {
+        "baseCents": 100,
+        "meters": {
+          "api": {
+            "mode": "graduated",
+            "tiers": [
+              {
+                "upTo": 100,
+                "priceMillicents": 50
+              },
+              {
+                "upTo": null,
+                "priceMillicents": 30
+              }
+            ]
+          }
+        }
+      }
+    },
+    "initialPlan": "starter",
+    "taxRateBp": 0,
+    "credits": []
+  },
+  "events": [
+    {
+      "type": "usage",
+      "meter": "api",
+      "quantity": 50,
+      "day": "2026-02-28"
+    }
+  ],
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "expected": {
+    "lines": [
+      {
+        "code": "BASE:starter:0",
+        "amountCents": 100
+      }
+    ],
+    "totalCents": 100
+  }
+}

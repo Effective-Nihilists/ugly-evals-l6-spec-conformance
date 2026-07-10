@@ -1,0 +1,41 @@
+{
+  "name": "negative quantity throws",
+  "config": {
+    "plans": {
+      "starter": {
+        "baseCents": 0,
+        "meters": {
+          "api": {
+            "mode": "graduated",
+            "tiers": [
+              {
+                "upTo": 100,
+                "priceMillicents": 50
+              },
+              {
+                "upTo": null,
+                "priceMillicents": 30
+              }
+            ]
+          }
+        }
+      }
+    },
+    "initialPlan": "starter",
+    "taxRateBp": 0,
+    "credits": []
+  },
+  "events": [
+    {
+      "type": "usage",
+      "meter": "api",
+      "quantity": -1,
+      "day": "2026-03-10"
+    }
+  ],
+  "period": {
+    "start": "2026-03-01",
+    "end": "2026-03-31"
+  },
+  "expectThrow": true
+}
